@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 07dcbccaf99188e44b1f8d82544e421c, type: 3}
   m_Name: LoadRoom Event
   m_EditorClassIdentifier: 
-  description: 
-  lastSender: 
+  description: "\u70B9\u51FB\u623F\u95F4\u5E7F\u64AD\u52A0\u8F7D\u5BF9\u5E94\u573A\u666F\uFF0C\u4F20\u9012RoomData\u6570\u636E"
+  lastSender: RoomPrefab(Clone) (Room)

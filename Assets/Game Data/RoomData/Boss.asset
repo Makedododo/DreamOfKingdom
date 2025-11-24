@@ -15,7 +15,7 @@ MonoBehaviour:
   roomIcon: {fileID: 21300000, guid: 8e5bebd214d59430d8dff7bb4e40f292, type: 3}
   roomType: 32
   sceneToLoad:
-    m_AssetGUID: 
+    m_AssetGUID: 44d382a1826d12a438574f0df1af77d1
     m_SubObjectName: 
     m_SubObjectType: 
     m_EditorAssetChanged: 0

@@ -12,7 +12,7 @@ public class BaseEventSOEditor<T> : Editor
     {
         if(baseEventSO == null)
         {
-            baseEventSO = (BaseEventSO<T>)target;
+            baseEventSO = target as BaseEventSO<T>;
         }
     }
 
@@ -24,7 +24,7 @@ public class BaseEventSOEditor<T> : Editor
 
         foreach (var listener in GetListeners())
         {
-            EditorGUILayout.LabelField(listener.ToString());
+            EditorGUILayout.LabelField(listener.ToString()); 
         }
     }
 
