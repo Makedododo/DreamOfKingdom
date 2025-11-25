@@ -153,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mapConfig: {fileID: 11400000, guid: 0746e1fb87dbb5748a4393d250bddfa1, type: 2}
   roomPrefab: {fileID: 5660348686461104852, guid: ff6e1bea9ed221742bf4709a1f88dcf8, type: 3}
+  mapLayout: {fileID: 11400000, guid: ff68574b235202342ae58b6baacaa754, type: 2}
   linePrefab: {fileID: 7759767565873148261, guid: bafe537db6a7f33468fe24b9d5e1d25b, type: 3}
   border: 1
   roomDataList:
@@ -255,8 +256,8 @@ Transform:
   m_GameObject: {fileID: 1917048898}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.0132, z: 0}
-  m_LocalScale: {x: 0.58368033, y: 0.6119442, z: 0.736}
+  m_LocalPosition: {x: 0, y: -0.0186, z: 0}
+  m_LocalScale: {x: 0.6081543, y: 0.60961473, z: 0.736}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 0}

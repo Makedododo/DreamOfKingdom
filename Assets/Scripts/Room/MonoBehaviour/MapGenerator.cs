@@ -10,6 +10,9 @@ public class MapGenerator : MonoBehaviour
     [Header("房间预制体")]
     public Room roomPrefab;
 
+    [Header("地图布局")]
+    public MapLayoutSO mapLayout;
+
     public LineRenderer linePrefab;
 
     private float screenHeight;
@@ -44,9 +47,21 @@ public class MapGenerator : MonoBehaviour
         }
     }
 
-    private void Start()
+    //private void Start()
+    //{
+    //    CreateMap();
+    //}
+
+    private void OnEnable()
     {
-        CreateMap();
+        if(mapLayout.mapRoomDataList.Count > 0)
+        {
+            LoadMap();
+        }
+        else
+        {
+            CreateMap();
+        }
     }
 
     public void CreateMap()
@@ -106,6 +121,8 @@ public class MapGenerator : MonoBehaviour
             previousColumnRooms = currentColumnRooms;
 
         }
+
+        SaveMap();
     }
 
     //创建房间连接
@@ -179,5 +196,55 @@ public class MapGenerator : MonoBehaviour
 
         return roomType;
 
+    }
+
+    private void SaveMap()
+    {
+        mapLayout.mapRoomDataList = new();
+
+        for(int i = 0; i < rooms.Count; i++)
+        {
+            var room = new MapRoomData()
+            {
+                posX = rooms[i].transform.position.x,
+                posY = rooms[i].transform.position.y,
+                column = rooms[i].column,
+                line = rooms[i].line,
+                roomData = rooms[i].roomData,
+                roomState = rooms[i].roomState
+            };
+            mapLayout.mapRoomDataList.Add(room);
+        }
+
+        mapLayout.linePositionList = new();
+        for (int i = 0; i < lines.Count; i++)
+        {
+            var line = new LinePosition()
+            {
+                startPos = new SerializeVector3(lines[i].GetPosition(0)),
+                endPos = new SerializeVector3(lines[i].GetPosition(1))
+            };
+            mapLayout.linePositionList.Add(line);
+        }
+
+    }
+
+    private void LoadMap()
+    {
+        foreach (var roomData in mapLayout.mapRoomDataList)
+        {
+            var position = new Vector3(roomData.posX, roomData.posY, 0);
+            var room = Instantiate(roomPrefab, position, Quaternion.identity, transform);
+            room.roomState = roomData.roomState;
+            room.SetupRoom(roomData.column, roomData.line, roomData.roomData);
+            rooms.Add(room);
+        }
+        foreach (var lineData in mapLayout.linePositionList)
+        {
+            var line = Instantiate(linePrefab, transform);
+            line.SetPosition(0, lineData.startPos.ToVector3());
+            line.SetPosition(1, lineData.endPos.ToVector3());
+            lines.Add(line);
+        }
     }
 }
