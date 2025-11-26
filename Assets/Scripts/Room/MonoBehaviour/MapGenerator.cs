@@ -105,6 +105,14 @@ public class MapGenerator : MonoBehaviour
                 var room = Instantiate(roomPrefab,newPosition,Quaternion.identity, transform);
                 RoomType newType = GetRandomRoomType(mapConfig.roomBlueprints[column].roomType);
 
+                //设置只有第一列房间可以进入其他房间锁
+                if(column == 0)
+                {
+                    room.roomState = RoomState.Attainable;
+                }else                 {
+                    room.roomState = RoomState.Locked;
+                }
+
                 room.SetupRoom(column, i, GetRoomData(newType));
                 rooms.Add(room);
                 currentColumnRooms.Add(room);
@@ -132,27 +140,38 @@ public class MapGenerator : MonoBehaviour
 
         foreach(var room in column1)
         {
-            var targetRoom = ConnectToRandonRoom(room, column2);
+            var targetRoom = ConnectToRandonRoom(room, column2, false);
             connectedColumn2Rooms.Add(targetRoom);
         }
 
-        foreach(var room in column2)
+        //检查确保Column2的每个房间至少有一个连接
+        foreach (var room in column2)
         {
             if(!connectedColumn2Rooms.Contains(room))
             {
-                ConnectToRandonRoom(room, column1);
+                ConnectToRandonRoom(room, column1, true);
             }
         }
     }
 
-    private Room ConnectToRandonRoom(Room room, List<Room> column2)
+    private Room ConnectToRandonRoom(Room room, List<Room> column2, bool check)
     {
         Room targetRoom;
 
         targetRoom = column2[UnityEngine.Random.Range(0, column2.Count)];
+        if(check)
+        {
+            targetRoom.linkTo.Add(new(room.column, room.line));
 
-        //创建房间之间的连接线
-        var line = Instantiate(linePrefab, transform);
+        }
+        else
+        {
+            room.linkTo.Add(new(targetRoom.column, targetRoom.line));
+
+        }
+
+            //创建房间之间的连接线
+            var line = Instantiate(linePrefab, transform);
         line.SetPosition(0, room.transform.position);
         line.SetPosition(1, targetRoom.transform.position);
 
@@ -211,7 +230,8 @@ public class MapGenerator : MonoBehaviour
                 column = rooms[i].column,
                 line = rooms[i].line,
                 roomData = rooms[i].roomData,
-                roomState = rooms[i].roomState
+                roomState = rooms[i].roomState,
+                linkTo = rooms[i].linkTo
             };
             mapLayout.mapRoomDataList.Add(room);
         }
@@ -237,6 +257,7 @@ public class MapGenerator : MonoBehaviour
             var room = Instantiate(roomPrefab, position, Quaternion.identity, transform);
             room.roomState = roomData.roomState;
             room.SetupRoom(roomData.column, roomData.line, roomData.roomData);
+            room.linkTo = roomData.linkTo;
             rooms.Add(room);
         }
         foreach (var lineData in mapLayout.linePositionList)

@@ -10,11 +10,20 @@ public class SceneLoadManager : MonoBehaviour
     private AssetReference currentScence;
     public AssetReference map;
 
+    private Vector2Int currentRoomVector;
+
+    [Header("广播")]
+    public ObjectEventSO afterRoomLoadedEvent;
+
     public async void OnLoadRoomEvent(object data)
     {
-        if (data is RoomDataSO)
+        if (data is Room)
         {
-            var currentData = data as RoomDataSO;
+            Room currentRoom = data as Room;
+            
+            var currentData = currentRoom.roomData;
+            currentRoomVector = new Vector2Int(currentRoom.column, currentRoom.line);
+
             Debug.Log("加载房间场景：" + currentData.roomType);
             currentScence = currentData.sceneToLoad;
         }
@@ -26,6 +35,8 @@ public class SceneLoadManager : MonoBehaviour
 
         await UnloadSceneTask();
         await LoadSceneTask();
+
+        afterRoomLoadedEvent.RaiseEvent(currentRoomVector, this);
     }
 
     private async UniTask LoadSceneTask()   // ← 改成 UniTask

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -15,6 +16,7 @@ public class Room: MonoBehaviour
     public RoomDataSO roomData;
 
     public RoomState roomState;
+    public List<Vector2Int> linkTo = new();
 
     [Header("广播")]
     public ObjectEventSO loadRoomEvent;
@@ -24,16 +26,13 @@ public class Room: MonoBehaviour
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private void Start()
-    {
-        SetupRoom(0,0,roomData);
-
-    }
-
     private void OnMouseDown()
     {
-        Debug.Log("点击了房间：" + roomData.roomType);
-        loadRoomEvent.RaiseEvent(roomData, this);
+        //Debug.Log("点击了房间：" + roomData.roomType);
+        if (roomState == RoomState.Attainable)
+        {
+            loadRoomEvent.RaiseEvent(this, this);
+        }
     }
 
     public void SetupRoom(int column, int line, RoomDataSO roomDada)
@@ -43,6 +42,15 @@ public class Room: MonoBehaviour
         this.roomData = roomDada;
 
         spriteRenderer.sprite = roomDada.roomIcon;
+
+        spriteRenderer.color = roomState switch
+        {
+            RoomState.Locked => Color.gray,
+            RoomState.Attainable => Color.white,
+            //浅绿色
+            RoomState.Visited => Color.green.WithAlpha(0.5f),
+            _ => Color.white,
+        };
     }
 
 
